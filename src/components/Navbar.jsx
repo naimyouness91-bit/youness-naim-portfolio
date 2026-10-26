@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -6,12 +6,18 @@ import ThemeToggle from './ThemeToggle'
 
 const NAV_LINK_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact']
 
-const CV_PATH = '/CV_Youness_Naim_2026.pdf'
+const CV_PATH = '/CV_Youness_Naim.pdf'
+
+const MOBILE_MENU_ID = 'mobile-nav-menu'
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const { t } = useLanguage()
+
+  const menuButtonRef = useRef(null)
+  const closeButtonRef = useRef(null)
+  const drawerRef = useRef(null)
 
   const navLinks = NAV_LINK_IDS.map((id) => ({
     href: `#${id}`,
@@ -39,8 +45,66 @@ export default function Navbar() {
     }
   }, [isMenuOpen])
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      closeButtonRef.current?.focus()
+    }
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    if (!isMenuOpen) {
+      return undefined
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setIsMenuOpen(false)
+        menuButtonRef.current?.focus()
+        return
+      }
+
+      if (event.key !== 'Tab') {
+        return
+      }
+
+      const drawer = drawerRef.current
+      if (!drawer) {
+        return
+      }
+
+      const focusable = drawer.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )
+      if (focusable.length === 0) {
+        event.preventDefault()
+        drawer.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isMenuOpen])
+
   const closeMenu = () => {
     setIsMenuOpen(false)
+  }
+
+  const closeMenuAndReturnFocus = () => {
+    setIsMenuOpen(false)
+    menuButtonRef.current?.focus()
   }
 
   const handleLinkClick = () => {
@@ -94,9 +158,11 @@ export default function Navbar() {
         <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isMenuOpen}
+            aria-controls={MOBILE_MENU_ID}
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className="inline-flex items-center justify-center rounded-md p-2 text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] hover:bg-[color:var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-primary)]"
           >
@@ -106,12 +172,17 @@ export default function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[color:var(--bg-primary)]/80 backdrop-blur-sm xl:hidden" onClick={closeMenu} aria-hidden="true" />
+        <div className="fixed inset-0 z-40 bg-[color:var(--bg-primary)]/80 backdrop-blur-sm xl:hidden" onClick={closeMenuAndReturnFocus} aria-hidden="true" />
       )}
 
       <div
-        className={`fixed right-0 top-0 z-50 h-full w-4/5 max-w-sm border-l border-[color:var(--border-subtle)] bg-[color:var(--bg-primary)] p-6 shadow-lg transition-transform duration-150 ease-out xl:hidden ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        ref={drawerRef}
+        id={MOBILE_MENU_ID}
+        tabIndex={-1}
+        inert={!isMenuOpen}
+        aria-hidden={!isMenuOpen}
+        className={`fixed end-0 top-0 z-50 h-full w-4/5 max-w-sm border-s border-[color:var(--border-subtle)] bg-[color:var(--bg-primary)] p-6 shadow-lg transition-transform duration-150 ease-out xl:hidden ${
+          isMenuOpen ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full'
         }`}
         role="dialog"
         aria-modal="true"
@@ -122,9 +193,10 @@ export default function Navbar() {
             Youness Naim
           </span>
           <button
+            ref={closeButtonRef}
             type="button"
             aria-label={t.nav.closeMenu}
-            onClick={closeMenu}
+            onClick={closeMenuAndReturnFocus}
             className="inline-flex items-center justify-center rounded-md p-2 text-[color:var(--text-secondary)] transition-colors hover:text-[color:var(--text-primary)] hover:bg-[color:var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-primary)]"
           >
             <X size={20} aria-hidden="true" />

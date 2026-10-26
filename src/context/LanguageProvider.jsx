@@ -3,8 +3,9 @@ import { translations } from '../data/translations'
 import { LanguageContext } from './LanguageContext'
 
 const STORAGE_KEY = 'portfolio-language'
-const SUPPORTED_LANGUAGES = ['fr', 'en']
+const SUPPORTED_LANGUAGES = ['fr', 'en', 'ar', 'zgh']
 const DEFAULT_LANGUAGE = 'fr'
+const RTL_LANGUAGES = ['ar']
 
 function readStoredLanguage() {
   try {
@@ -23,7 +24,9 @@ export default function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(readStoredLanguage)
 
   useEffect(() => {
+    const dir = RTL_LANGUAGES.includes(language) ? 'rtl' : 'ltr'
     document.documentElement.lang = language
+    document.documentElement.dir = dir
 
     try {
       window.localStorage.setItem(STORAGE_KEY, language)
@@ -34,6 +37,8 @@ export default function LanguageProvider({ children }) {
 
   const value = useMemo(() => {
     const t = translations[language]
+    const dir = RTL_LANGUAGES.includes(language) ? 'rtl' : 'ltr'
+    const isRtl = dir === 'rtl'
 
     const localize = (entry) => {
       if (typeof entry === 'string') {
@@ -43,7 +48,7 @@ export default function LanguageProvider({ children }) {
       return entry[language] ?? entry[DEFAULT_LANGUAGE]
     }
 
-    return { language, setLanguage, t, localize }
+    return { language, setLanguage, t, localize, dir, isRtl }
   }, [language])
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

@@ -35,6 +35,10 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --font-arabic: "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-tifinagh: "Noto Sans Tifinagh", "Noto Sans Arabic", system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Layout */
   --max-width-content: 1024px;
@@ -99,6 +103,31 @@ html[data-theme='light'] {
   }
 }
 
+/* Language-specific typography: Arabic and Tifinagh (Amazigh) scripts */
+html[lang='ar'] {
+  --font-sans: var(--font-arabic);
+  --font-heading: var(--font-arabic);
+  letter-spacing: normal;
+  line-height: 1.75;
+}
+
+html[lang='zgh'] {
+  --font-sans: var(--font-tifinagh);
+  --font-heading: var(--font-tifinagh);
+  letter-spacing: normal;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6),
+html[lang='zgh'] :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: normal;
+}
+
+/* Keep LTR technical content (emails, URLs, phone numbers, technology names)
+   correctly ordered when the surrounding layout is RTL */
+html[dir='rtl'] [dir='ltr'] {
+  unicode-bidi: isolate;
+}
+
 @media (max-width: 1024px) {
   :root {
     font-size: 17px;
@@ -107,6 +136,10 @@ html[data-theme='light'] {
 
 * {
   border-color: var(--border-subtle);
+}
+
+html {
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -204,72 +237,77 @@ code {
   border-color: var(--border-default);
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--text-primary);
-  background-color: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: 0.5rem;
-  text-decoration: none;
-  transition: all 150ms ease;
-  cursor: pointer;
-  white-space: nowrap;
-  outline: none;
-}
+/* Component classes live in the `components` layer so Tailwind utility
+   classes (in the later `utilities` layer) can override their transitions,
+   hover states and colors, as intended by each section. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--border-default);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 150ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+  }
 
-.btn:hover {
-  background-color: var(--surface-hover);
-  border-color: var(--border-hover);
-}
+  .btn:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
 
-.btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
+  .btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
 
-.btn:active {
-  transform: scale(0.995);
-}
+  .btn:active {
+    transform: scale(0.995);
+  }
 
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-.btn-primary {
-  color: var(--accent-on-primary);
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
-}
+  .btn-primary {
+    color: var(--accent-on-primary);
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
 
-.btn-primary:hover {
-  background-color: var(--accent-primary-hover);
-  border-color: var(--accent-primary-hover);
-}
+  .btn-primary:hover {
+    background-color: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+  }
 
-.btn-ghost {
-  border-color: transparent;
-}
+  .btn-ghost {
+    border-color: transparent;
+  }
 
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  padding: var(--card-spacing);
-  box-shadow: var(--card-shadow);
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    padding: var(--card-spacing);
+    box-shadow: var(--card-shadow);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
 
-.card:hover {
-  background-color: var(--surface-hover);
-  border-color: var(--border-default);
+  .card:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border-default);
+  }
 }
 
 .badge {
