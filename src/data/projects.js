@@ -25,7 +25,9 @@ export const PROJECTS = [
     technologies: ['Laravel 10', 'React 18', 'MySQL 8'],
     github: 'https://github.com/naimyouness91-bit/eduadmin-pro',
     demo: null,
-    image: '/projects/eduadmin-pro.jpeg',
+    image: '/projects/eduadmin-pro.jpg',
+    imageWidth: 1600,
+    imageHeight: 806,
     imageAlt: {
       fr: "Capture d'écran du tableau de bord Super Admin d'EduAdmin Pro",
       en: 'Screenshot of EduAdmin Pro Super Admin dashboard',
@@ -71,7 +73,9 @@ export const PROJECTS = [
     technologies: ['React 19', 'Laravel 11', 'React Native', 'MySQL 8'],
     github: 'https://github.com/naimyouness91-bit/WorkSphere',
     demo: null,
-    image: '/projects/worksphere.png',
+    image: '/projects/worksphere.jpg',
+    imageWidth: 1600,
+    imageHeight: 794,
     imageAlt: {
       fr: "Capture d'écran du tableau de bord administrateur de WorkSphere",
       en: 'Screenshot of WorkSphere admin dashboard',
@@ -116,7 +120,9 @@ export const PROJECTS = [
     technologies: ['React.js', 'Node.js', 'Express.js', 'MySQL'],
     github: null,
     demo: null,
-    image: '/projects/vehicle-reservation.png',
+    image: '/projects/vehicle-reservation.jpg',
+    imageWidth: 1600,
+    imageHeight: 810,
     imageAlt: {
       fr: "Capture d'écran de l'application de réservation des véhicules de service",
       en: 'Screenshot of the service vehicle booking application',

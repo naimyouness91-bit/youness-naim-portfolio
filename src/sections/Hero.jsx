@@ -3,6 +3,7 @@ import { ArrowRight, Download, Mail } from 'lucide-react'
 import profileImg from '../assets/profile.jpg'
 import { TECH_ICONS } from '../data/techIcons'
 import { useLanguage } from '../context/LanguageContext'
+import { CV_PATH, SITE_NAME } from '../data/profile'
 
 const TECH_STACK = [
   'React.js',
@@ -12,20 +13,22 @@ const TECH_STACK = [
   'MySQL',
 ]
 
-const CV_PATH = '/CV_Youness_Naim.pdf'
-
 const REVEAL_BASE = 'transition-all duration-500 ease-out will-change-transform'
 const revealState = (isVisible) =>
   isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
 
 export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
   const { t } = useLanguage()
 
   useEffect(() => {
+    if (isVisible) return
     const animationFrame = requestAnimationFrame(() => setIsVisible(true))
     return () => cancelAnimationFrame(animationFrame)
-  }, [])
+  }, [isVisible])
 
   return (
     <section id="home" className="section-spacing relative overflow-hidden">
@@ -49,7 +52,7 @@ export default function Hero() {
           <h1
             className={`mt-6 bg-[linear-gradient(115deg,var(--text-primary)_35%,var(--accent-primary))] bg-clip-text font-semibold tracking-tight text-transparent ${REVEAL_BASE} delay-75 ${revealState(isVisible)}`}
           >
-            Youness Naim
+            {SITE_NAME}
           </h1>
 
           <p
@@ -140,6 +143,7 @@ export default function Hero() {
                     width={960}
                     height={1280}
                     decoding="async"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     loading="eager"
                   />

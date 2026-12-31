@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { AtSign, ArrowUpRight, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import {
+  CONTACT_EMAIL,
+  CONTACT_LOCATION,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+  GITHUB_HANDLE,
+  GITHUB_PROFILE,
+  LINKEDIN_HANDLE,
+  LINKEDIN_PROFILE,
+} from '../data/profile'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const CONTACT_EMAIL = 'naimyouness91@gmail.com'
-const GITHUB_PROFILE = 'https://github.com/naimyouness91-bit'
-const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/naim-youness-86807b35a/'
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT || '').trim()
 
 const REVEAL_BASE = 'transition-all duration-500 ease-out will-change-transform'
 const revealState = (isVisible) =>
@@ -54,7 +62,7 @@ const CONTACT_INFO = [
   {
     id: 'github',
     labelKey: 'github',
-    value: 'github.com/naimyouness91-bit',
+    value: GITHUB_HANDLE,
     href: GITHUB_PROFILE,
     icon: GithubMark,
     external: true,
@@ -62,7 +70,7 @@ const CONTACT_INFO = [
   {
     id: 'linkedin',
     labelKey: 'linkedin',
-    value: 'linkedin.com/in/naim-youness-86807b35a',
+    value: LINKEDIN_HANDLE,
     href: LINKEDIN_PROFILE,
     icon: LinkedinMark,
     external: true,
@@ -70,14 +78,14 @@ const CONTACT_INFO = [
   {
     id: 'phone',
     labelKey: 'phone',
-    value: '+212 610-848-268',
-    href: 'tel:+212610848268',
+    value: CONTACT_PHONE,
+    href: CONTACT_PHONE_HREF,
     icon: Phone,
   },
   {
     id: 'location',
     labelKey: 'location',
-    value: 'Tit Mellil, Casablanca',
+    value: CONTACT_LOCATION,
     href: null,
     icon: MapPin,
   },
@@ -97,8 +105,15 @@ const ROW_CLASS =
   'group flex items-center gap-3.5 rounded-lg px-2 py-3 transition-colors duration-200'
 
 export default function Contact() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    )
+  })
   const [formStatus, setFormStatus] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [errors, setErrors] = useState({})
   const sectionRef = useRef(null)
   const formRef = useRef(null)
@@ -106,6 +121,12 @@ export default function Contact() {
   const { t } = useLanguage()
 
   useEffect(() => {
+    if (isVisible) return
+    if (typeof IntersectionObserver === 'undefined') return
+
+    const node = sectionRef.current
+    if (!node) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -116,12 +137,9 @@ export default function Contact() {
       { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
     )
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    observer.observe(node)
     return () => observer.disconnect()
-  }, [])
+  }, [isVisible])
 
   useEffect(() => {
     if (formStatus && statusRef.current) {
@@ -140,11 +158,11 @@ export default function Contact() {
     })
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
 
     const form = formRef.current
-    if (!form) {
+    if (!form || isSubmitting) {
       return
     }
 
@@ -177,13 +195,44 @@ export default function Contact() {
       return
     }
 
-    const subject = encodeURIComponent(`${t.contact.form.mailSubject} — ${name}`)
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`)
+    const subject = `${t.contact.form.mailSubject} ? ${name}`
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`
 
-    setFormStatus({
-      type: 'info',
-      mailto: `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`,
-    })
+    if (!CONTACT_ENDPOINT) {
+      setFormStatus({ type: 'notConfigured', mailto })
+      return
+    }
+
+    setIsSubmitting(true)
+    setFormStatus(null)
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: subject,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Contact form submission failed')
+      }
+
+      form.reset()
+      setErrors({})
+      setFormStatus({ type: 'success' })
+    } catch {
+      setFormStatus({ type: 'error', mailto })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const fieldClass = (field) =>
@@ -376,11 +425,17 @@ export default function Contact() {
                 <div
                   ref={statusRef}
                   tabIndex={-1}
-                  role="status"
-                  aria-live="polite"
-                  className="rounded-lg border border-[color:var(--accent-border)] bg-[color:var(--accent-subtle)] px-3 py-3 text-sm text-[color:var(--text-secondary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface)]"
+                  role={formStatus.type === 'success' ? 'status' : 'alert'}
+                  aria-live={formStatus.type === 'success' ? 'polite' : 'assertive'}
+                  className={`rounded-lg border px-3 py-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--surface)] ${
+                    formStatus.type === 'success'
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-[color:var(--text-secondary)]'
+                      : formStatus.type === 'error'
+                        ? 'border-[#f87171]/40 bg-[#f87171]/10 text-[color:var(--text-secondary)]'
+                        : 'border-[color:var(--accent-border)] bg-[color:var(--accent-subtle)] text-[color:var(--text-secondary)]'
+                  }`}
                 >
-                  <p>{t.contact.form.status}</p>
+                  <p>{t.contact.form[formStatus.type]}</p>
                   {formStatus.mailto && (
                     <a
                       href={formStatus.mailto}
@@ -393,13 +448,18 @@ export default function Contact() {
                 </div>
               )}
 
-              <button type="submit" className="btn btn-primary group/btn w-full justify-center">
+              <button
+                type="submit"
+                className="btn btn-primary group/btn w-full justify-center"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting || undefined}
+              >
                 <Send
                   size={16}
                   aria-hidden="true"
-                  className="transition-transform duration-200 group-hover/btn:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/btn:translate-x-0"
+                  className={`transition-transform duration-200 group-hover/btn:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/btn:translate-x-0 ${isSubmitting ? 'animate-pulse' : ''}`}
                 />
-                {t.contact.form.submit}
+                {isSubmitting ? t.contact.form.sending : t.contact.form.submit}
               </button>
             </form>
           </div>

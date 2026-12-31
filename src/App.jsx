@@ -1,14 +1,16 @@
+import { lazy, Suspense } from 'react'
 import LanguageProvider from './context/LanguageProvider'
 import ThemeProvider from './context/ThemeProvider'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
 import About from './sections/About'
-import Skills from './sections/Skills'
-import Projects from './sections/Projects'
-import Experience from './sections/Experience'
-import Education from './sections/Education'
-import Contact from './sections/Contact'
+
+const Skills = lazy(() => import('./sections/Skills'))
+const Projects = lazy(() => import('./sections/Projects'))
+const Experience = lazy(() => import('./sections/Experience'))
+const Education = lazy(() => import('./sections/Education'))
+const Contact = lazy(() => import('./sections/Contact'))
 
 function App() {
   return (
@@ -18,11 +20,13 @@ function App() {
         <main className="pt-16">
           <Hero />
           <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Education />
-          <Contact />
+          <Suspense fallback={null}>
+            <Skills />
+            <Projects />
+            <Experience />
+            <Education />
+            <Contact />
+          </Suspense>
           <Footer />
         </main>
       </ThemeProvider>

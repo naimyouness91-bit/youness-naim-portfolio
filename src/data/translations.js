@@ -60,6 +60,9 @@ export const translations = {
       ctaDemo: 'Démo en ligne',
       githubAria: 'Voir {title} sur GitHub',
       demoAria: 'Voir la démo en ligne de {title}',
+      noLinks: 'Code source ou d?mo non disponible publiquement.',
+      closePreview: "Fermer l'aper?u",
+      previewDialog: 'Aper?u du projet',
     },
     experience: {
       eyebrow: 'Expérience',
@@ -93,8 +96,10 @@ export const translations = {
         submit: 'Envoyer le message',
         requiredError: 'Ce champ est obligatoire.',
         emailError: 'Veuillez saisir une adresse e-mail valide.',
-        status:
-          "Le formulaire n'est pas encore connecté à un service d'envoi : aucun message n'est transmis automatiquement. Utilisez le lien ci-dessous pour m'écrire directement par e-mail. Pour activer l'envoi depuis cette page, connectez le formulaire à un service comme Formspree, EmailJS ou une API backend.",
+        sending: 'Envoi en cours...',
+        success: 'Votre message a bien été envoyé. Je vous répondrai dès que possible.',
+        error: "L'envoi a échoué. Vous pouvez réessayer ou m'écrire directement par e-mail.",
+        notConfigured: "Le formulaire n'est pas encore configuré. Vous pouvez m'écrire directement par e-mail via le lien ci-dessous.",
         mailtoCta: 'Ouvrir dans mon client de messagerie',
         mailSubject: 'Message depuis le portfolio',
       },
@@ -115,6 +120,12 @@ export const translations = {
       linkedinQrAlt: 'QR code du profil LinkedIn',
       emailAria: 'Envoyer un email à Youness Naim',
       phoneAria: 'Appeler Youness Naim',
+    },
+    seo: {
+      title: 'Youness Naim | D?veloppeur Full Stack Junior',
+      description: "Portfolio de Youness Naim, d?veloppeur Full Stack junior ? Oujda (Maroc). Projets web avec React.js, Laravel, Node.js, Express.js et MySQL.",
+      ogLocale: 'fr_FR',
+      imageAlt: 'Portrait de Youness Naim, d?veloppeur Full Stack junior',
     },
   },
   en: {
@@ -178,6 +189,9 @@ export const translations = {
       ctaDemo: 'Live Demo',
       githubAria: 'View {title} on GitHub',
       demoAria: 'View live demo of {title}',
+      noLinks: 'Source code or live demo is not publicly available.',
+      closePreview: 'Close preview',
+      previewDialog: 'Project preview',
     },
     experience: {
       eyebrow: 'Experience',
@@ -211,8 +225,10 @@ export const translations = {
         submit: 'Send message',
         requiredError: 'This field is required.',
         emailError: 'Please enter a valid email address.',
-        status:
-          'The form is not yet connected to a sending service: no message is sent automatically. Use the link below to email me directly. To enable sending from this page, connect the form to a service such as Formspree, EmailJS or a backend API.',
+        sending: 'Sending...',
+        success: 'Your message was sent successfully. I will get back to you as soon as possible.',
+        error: 'Sending failed. You can try again or email me directly.',
+        notConfigured: 'The form is not configured yet. You can email me directly using the link below.',
         mailtoCta: 'Open in my email client',
         mailSubject: 'Message from the portfolio',
       },
@@ -233,6 +249,12 @@ export const translations = {
       linkedinQrAlt: 'LinkedIn profile QR code',
       emailAria: 'Send an email to Youness Naim',
       phoneAria: 'Call Youness Naim',
+    },
+    seo: {
+      title: 'Youness Naim | Junior Full Stack Developer',
+      description: 'Portfolio of Youness Naim, a junior Full Stack developer based in Oujda, Morocco. Web projects built with React.js, Laravel, Node.js, Express.js and MySQL.',
+      ogLocale: 'en_US',
+      imageAlt: 'Portrait of Youness Naim, junior Full Stack developer',
     },
   },
   ar: {
@@ -296,6 +318,9 @@ export const translations = {
       ctaDemo: 'عرض مباشر',
       githubAria: 'مشاهدة {title} على GitHub',
       demoAria: 'مشاهدة العرض المباشر لـ {title}',
+      noLinks: '????? ??????? ?? ????? ??????? ??? ???? ??????.',
+      closePreview: '????? ????????',
+      previewDialog: '?????? ???????',
     },
     experience: {
       eyebrow: 'الخبرة',
@@ -329,10 +354,12 @@ export const translations = {
         submit: 'إرسال الرسالة',
         requiredError: 'هذا الحقل مطلوب.',
         emailError: 'يرجى إدخال عنوان بريد إلكتروني صالح.',
-        status:
-          'النموذج غير متصل بعد بخدمة إرسال: لا تُرسَل أي رسالة تلقائيًا. استخدم الرابط أدناه لمراسلتي مباشرة عبر البريد الإلكتروني. لتفعيل الإرسال من هذه الصفحة، اربط النموذج بخدمة مثل Formspree أو EmailJS أو واجهة برمجية للخادم.',
-        mailtoCta: 'فتح في تطبيق البريد',
-        mailSubject: 'رسالة من الموقع',
+        sending: '???? ???????...',
+        success: '?? ????? ?????? ?????. ???? ???? ?? ???? ??? ????.',
+        error: '??? ???????. ????? ???????? ??? ???? ?? ??????? ?????? ??? ?????? ??????????.',
+        notConfigured: '??????? ??? ????? ???. ????? ??????? ?????? ??? ?????? ?????????? ???????? ?????? ?????.',
+        mailtoCta: '??? ?? ?????? ??????',
+        mailSubject: '????? ?? ??????',
       },
     },
     footer: {
@@ -351,6 +378,12 @@ export const translations = {
       linkedinQrAlt: 'رمز QR لملف LinkedIn',
       emailAria: 'إرسال بريد إلكتروني إلى Youness Naim',
       phoneAria: 'الاتصال بـ Youness Naim',
+    },
+    seo: {
+      title: '???? ???? | ????? ??? Full Stack ?????',
+      description: '?????? ?????? ????? ????? ????? ??? Full Stack ????? ?? ???? (??????). ?????? ??? ???????? React.js ?Laravel ?Node.js ?Express.js ?MySQL.',
+      ogLocale: 'ar_MA',
+      imageAlt: '???? ???? ????? ????? ??? Full Stack ?????',
     },
   },
   zgh: {
@@ -414,6 +447,9 @@ export const translations = {
       ctaDemo: 'ⴰⵙⴰⵍⵉ ⵙ ⵓⵣⴳⵣⴰⵡ',
       githubAria: 'ⵥⵕ {title} ⵅⴼ GitHub',
       demoAria: 'ⵥⵕ ⴰⵙⴰⵍⵉ ⵙ ⵓⵣⴳⵣⴰⵡ ⵏ {title}',
+      noLinks: '???? ? ?????? ?? ????? ?? ???? ? ???????.',
+      closePreview: '??? ???????',
+      previewDialog: '??????? ? ??????',
     },
     experience: {
       eyebrow: 'ⵜⴰⵔⵎⵉⵜ',
@@ -447,10 +483,12 @@ export const translations = {
         submit: 'ⴰⵣⵏ ⵜⵓⵣⵉⵏⵜ',
         requiredError: 'ⴰⵙⵉⴳⵯ ⴰⴷ ⵉⵍⵍⴰ ⴽⴰⵏ.',
         emailError: 'ⵜⴰⵢⵢⵉ ⵢⵉⵡⵏ ⵉⵎⴰⵢⵍ ⵉⵣⵣⴻⵎⵣ.',
-        status:
-          'ⴰⵙⵙⴰⵖ ⵓⵔ ⵢⴰⵍⴰ ⵣⵉⴷ ⵅⴼ ⵜⵡⵓⵔⵉ ⵏ ⵓⵣⵏ: ⵓⵔ ⵉⵜⵜⵓⵣⵏ ⵓⵍⴰ ⵢⴰⵏ ⵓⴼⵜⴰⵔ ⵙ ⵓⵎⵔⵙⴰⵙ. ⵙⵙⵎⵔⴰⵙ ⴰⵙⵖⵏ ⴷ ⴷⴷⴰⵡ ⴰⴷ ⵜⴰⵡⵉⵜ ⵉⵢⵉ ⵙ ⵓⵣⴳⵣⴰⵡ ⵙ ⵉⵎⴰⵢⵍ. ⴰⴷ ⵜⵙⵔⴳⵜ ⴰⵣⵏ ⵙⴳ ⵜⴰⵙⵏⴰ ⴰⴷ, ⵙⵙⵘⵢⵍ ⴰⵙⵙⴰⵖ ⵅⴼ ⵜⵡⵓⵔⵉ ⴰⵎ Formspree, EmailJS ⵏⵖ API ⵏ ⵓⵙⵉⵍⴰ.',
-        mailtoCta: 'ⵕⵥⵎ ⴳ ⵓⵙⵙⵎⵔⴰⵙ ⵏ ⵉⵎⴰⵢⵍ',
-        mailSubject: 'ⵜⵓⵣⵉⵏⵜ ⵙⴳ ⵓⵙⵉⵜ',
+        sending: '??? ??????...',
+        success: '?????? ??? ?????? ? ?????. ?? ? ?? ? ????? ? ??????.',
+        error: '??? ?? ?????. ????? ?? ????? ?? ?? ??? ????? ???? ? ????.',
+        notConfigured: '??????? ?? ???? ??????. ????? ?? ??? ????? ???? ? ???? ? ???? ?? ????? ????.',
+        mailtoCta: '??? ? ??????? ? ????',
+        mailSubject: '?????? ?? ????',
       },
     },
     footer: {
@@ -469,6 +507,12 @@ export const translations = {
       linkedinQrAlt: 'ⵜⴰⵏⵇⵇⴰⴷⵜ QR ⵏ ⵓⵙⵏⵜⵍ LinkedIn',
       emailAria: 'ⴰⵣⵏ ⵉⵎⴰⵢⵍ ⵉ Youness Naim',
       phoneAria: 'ⴰⵙⵉⵡⴹ ⵉ Youness Naim',
+    },
+    seo: {
+      title: 'Youness Naim | ???????? Full Stack ???????',
+      description: '???? ? Youness Naim, ???????? Full Stack ??????? ? ????? (??????). ??????? ? web ? React.js, Laravel, Node.js, Express.js, MySQL.',
+      ogLocale: 'zgh_MA',
+      imageAlt: '??????? ? Youness Naim, ???????? Full Stack ???????',
     },
   },
 }

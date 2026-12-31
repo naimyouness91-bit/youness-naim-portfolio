@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { translations } from '../data/translations'
 import { LanguageContext } from './LanguageContext'
+import { applySeo } from '../utils/seo'
 
 const STORAGE_KEY = 'portfolio-language'
 const SUPPORTED_LANGUAGES = ['fr', 'en', 'ar', 'zgh']
@@ -32,6 +33,11 @@ export default function LanguageProvider({ children }) {
       window.localStorage.setItem(STORAGE_KEY, language)
     } catch {
       // localStorage unavailable (private mode, blocked context, ...)
+    }
+
+    const active = translations[language] || translations[DEFAULT_LANGUAGE]
+    if (active?.seo) {
+      applySeo({ language, seo: active.seo })
     }
   }, [language])
 

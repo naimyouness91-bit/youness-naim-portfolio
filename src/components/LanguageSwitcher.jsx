@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ className = '' }) {
     <div
       role="group"
       aria-label={t.nav.languageSwitcher}
-      className={`inline-flex flex-wrap items-center rounded-md border border-[color:var(--border-subtle)] bg-[color:var(--surface)]/80 p-0.5 backdrop-blur-sm ${className}`}
+      className={`inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-md border border-[color:var(--border-subtle)] bg-[color:var(--surface)]/80 p-0.5 backdrop-blur-sm ${className}`}
     >
       {LANGUAGE_OPTIONS.map((option) => {
         const isActive = language === option.code

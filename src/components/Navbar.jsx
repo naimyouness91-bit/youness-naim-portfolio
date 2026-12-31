@@ -3,10 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
-
-const NAV_LINK_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact']
-
-const CV_PATH = '/CV_Youness_Naim.pdf'
+import { CV_PATH, NAV_LINK_IDS, SITE_NAME } from '../data/profile'
 
 const MOBILE_MENU_ID = 'mobile-nav-menu'
 
@@ -126,7 +123,7 @@ export default function Navbar() {
           className="shrink-0 whitespace-nowrap text-lg font-semibold text-[color:var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--bg-primary)] rounded-md"
           onClick={closeMenu}
         >
-          Youness Naim
+          {SITE_NAME}
         </a>
 
         <div className="hidden items-center gap-5 xl:flex">
@@ -181,16 +178,16 @@ export default function Navbar() {
         tabIndex={-1}
         inert={!isMenuOpen}
         aria-hidden={!isMenuOpen}
-        className={`fixed end-0 top-0 z-50 h-full w-4/5 max-w-sm border-s border-[color:var(--border-subtle)] bg-[color:var(--bg-primary)] p-6 shadow-lg transition-transform duration-150 ease-out xl:hidden ${
+        className={`fixed end-0 top-0 z-50 h-full w-4/5 max-w-sm overflow-y-auto border-s border-[color:var(--border-subtle)] bg-[color:var(--bg-primary)] p-6 shadow-lg transition-transform duration-150 ease-out xl:hidden ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full'
         }`}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t.nav.mobileNavAria}
+        role={isMenuOpen ? 'dialog' : undefined}
+        aria-modal={isMenuOpen ? 'true' : undefined}
+        aria-label={isMenuOpen ? t.nav.mobileNavAria : undefined}
       >
         <div className="flex items-center justify-between">
           <span className="whitespace-nowrap text-base font-semibold text-[color:var(--text-primary)]">
-            Youness Naim
+            {SITE_NAME}
           </span>
           <button
             ref={closeButtonRef}

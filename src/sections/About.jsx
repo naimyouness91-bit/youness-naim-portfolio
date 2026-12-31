@@ -35,11 +35,23 @@ const revealState = (isVisible) =>
   isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
 
 export default function About() {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    )
+  })
   const sectionRef = useRef(null)
   const { t, localize } = useLanguage()
 
   useEffect(() => {
+    if (isVisible) return
+    if (typeof IntersectionObserver === 'undefined') return
+
+    const node = sectionRef.current
+    if (!node) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -50,12 +62,9 @@ export default function About() {
       { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
     )
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    observer.observe(node)
     return () => observer.disconnect()
-  }, [])
+  }, [isVisible])
 
   return (
     <section id="about" className="section-spacing relative" ref={sectionRef}>

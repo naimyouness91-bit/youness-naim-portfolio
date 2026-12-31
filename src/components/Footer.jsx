@@ -2,29 +2,34 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import githubQrCode from '../assets/github-qr-code.png'
 import linkedinQrCode from '../assets/linkedin-qr-code.png'
-
-const NAV_LINK_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact']
-
-const CV_PATH = '/CV_Youness_Naim.pdf'
-const GITHUB_PROFILE = 'https://github.com/naimyouness91-bit'
-const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/naim-youness-86807b35a/'
+import {
+  CONTACT_EMAIL,
+  CONTACT_LOCATION,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+  CV_PATH,
+  GITHUB_PROFILE,
+  LINKEDIN_PROFILE,
+  NAV_LINK_IDS,
+  SITE_NAME,
+} from '../data/profile'
 
 const CONTACT_LINKS = [
   {
     id: 'email',
-    label: 'naimyouness91@gmail.com',
-    href: 'mailto:naimyouness91@gmail.com',
+    label: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     icon: Mail,
   },
   {
     id: 'phone',
-    label: '+212 610-848-268',
-    href: 'tel:+212610848268',
+    label: CONTACT_PHONE,
+    href: CONTACT_PHONE_HREF,
     icon: Phone,
   },
   {
     id: 'location',
-    label: 'Tit Mellil, Casablanca',
+    label: CONTACT_LOCATION,
     href: null,
     icon: MapPin,
   },
@@ -43,6 +48,8 @@ const SOCIAL_QR_CODES = [
     altKey: 'githubQrAlt',
     href: GITHUB_PROFILE,
     image: githubQrCode,
+    imageWidth: 1189,
+    imageHeight: 1189,
   },
   {
     id: 'linkedin',
@@ -51,6 +58,8 @@ const SOCIAL_QR_CODES = [
     altKey: 'linkedinQrAlt',
     href: LINKEDIN_PROFILE,
     image: linkedinQrCode,
+    imageWidth: 1170,
+    imageHeight: 1170,
   },
 ]
 
@@ -77,7 +86,7 @@ export default function Footer() {
               href="#home"
               className={`rounded-md text-2xl font-semibold text-primary transition-colors hover:text-[color:var(--accent-primary)] ${FOCUS_RING}`}
             >
-              Youness Naim
+              {SITE_NAME}
             </a>
             <p className="mt-1 font-medium text-accent">{t.footer.role}</p>
             <p className="mt-4 max-w-sm text-sm text-muted">{t.footer.tagline}</p>
@@ -95,9 +104,10 @@ export default function Footer() {
                   <img
                     src={social.image}
                     alt={t.footer[social.altKey]}
-                    width={128}
-                    height={128}
+                    width={social.imageWidth}
+                    height={social.imageHeight}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-square w-full rounded"
                   />
                 </a>
